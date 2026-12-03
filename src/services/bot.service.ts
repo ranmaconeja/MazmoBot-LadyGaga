@@ -124,17 +124,25 @@ export class BotService {
         // encodeURIComponent evita que un identificador con caracteres como /, ?, & o espacios
         // rompa la URL o inyecte parámetros de query propios en la llamada a la API de Mazmo
         const url = `${MAZMO_API_BASE}/users/${encodeURIComponent(String(identifier))}?relationships=true&subscriptions=true&view=true`
-        const res = await this.httpService.get(url).toPromise().catch(e => {
-            this.logger.error(`FALLÓ fetchUser("${identifier}"): status ${e?.response?.status}, body: ${JSON.stringify(e?.response?.data)}, mensaje: ${e?.message}, url: ${url}`);
+        // 03/12/2026: desde el cambio a api.mazmo.net (28/10) los perfiles dejaron
+        // de resolverse (!staff y !banranking mostraban IDs). Se manda también el
+        // Bearer de la organización (Cloudflare/el backend nuevo puede exigirlo)
+        // y se acepta la respuesta envuelta de varias formas.
+        const res = await this.httpService.get(url, { headers: this.authHeaders(), timeout: 8000 }).toPromise().catch(e => {
+            this.logger.error(`FALLÓ fetchUser("${identifier}"): status ${e?.response?.status}, body: ${String(JSON.stringify(e?.response?.data)).slice(0, 300)}, mensaje: ${e?.message}, url: ${url}`);
             return null
         })
 
-        if (!res?.data?.id) {
-            this.logger.warn(`fetchUser("${identifier}"): respuesta sin datos válidos, url: ${url}`);
+        const data: any = res?.data;
+        const user = [data, data?.data, data?.user, data?.data?.user, data?.[String(identifier)]]
+            .find(candidate => candidate && typeof candidate === 'object' && candidate.id && (candidate.username || candidate.displayname));
+
+        if (!user) {
+            this.logger.warn(`fetchUser("${identifier}"): respuesta sin datos válidos (status ${res?.status}), url: ${url}, body: ${String(JSON.stringify(data)).slice(0, 300)}`);
             return null
         }
 
-        return res.data as UserData
+        return user as UserData
     }
 
     /**

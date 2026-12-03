@@ -59,6 +59,11 @@ export class BanStatsRepository {
         }));
     }
 
+    async updateUsername(modId: string, username: string): Promise<void> {
+        const client = this.databaseService.getClient();
+        await client.execute({ sql: 'UPDATE ban_stats SET username = ? WHERE modId = ?', args: [username, modId] });
+    }
+
     async savePending(bannedUserId: string, modId: string): Promise<void> {
         const client = this.databaseService.getClient();
         await client.execute({

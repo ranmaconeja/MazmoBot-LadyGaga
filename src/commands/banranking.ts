@@ -36,9 +36,24 @@ export class BanRankingHandler implements CommandHandler {
             return;
         }
 
+        // 03/12/2026: siempre el nick, nunca el ID. Si en la base no quedó
+        // guardado el username (p. ej. falló la consulta al momento del ban),
+        // se busca ahora en Mazmo y se guarda para la próxima.
+        await Promise.all(ranking.filter(stat => !stat.username).map(async stat => {
+            try {
+                const user = await this.botService.getUserData(Number(stat.modId));
+                if (user?.username) {
+                    stat.username = user.username;
+                    await this.banStatsRepository.updateUsername(stat.modId, user.username);
+                }
+            } catch (e) {
+                // si Mazmo no responde, queda sin nick en esta consulta
+            }
+        }));
+
         const lines = ranking.map((stat, i) => {
             const position = this.MEDALS[i] ?? `${i + 1}.`;
-            const name = stat.username ? `@${stat.username}` : `ID ${stat.modId}`;
+            const name = stat.username ? `@${String(stat.username).replace(/^@/, '')}` : '(nick no disponible)';
             return `${position} ${name}: ${formatPejelagartos(stat.count)}`;
         });
 
