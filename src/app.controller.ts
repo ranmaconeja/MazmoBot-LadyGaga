@@ -281,7 +281,11 @@ export class AppController {
             }
 
             this.logger.log(`onUserEnter: enviando bienvenida a usuario ${userId} en canal ${channelId}`);
-            await this.welcomeService.welcomeUser(channelId, userId);
+            // si el payload ya trae el username, se ahorra una consulta a la API
+            const username = body?.payload?.user?.username
+                ?? body?.payload?.participant?.user?.username
+                ?? body?.user?.username;
+            await this.welcomeService.welcomeUser(channelId, userId, true, username);
         } catch (e) {
             this.logger.error('onUserEnter: error inesperado al enviar la bienvenida: ' + e.message);
         }

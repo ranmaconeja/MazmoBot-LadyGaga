@@ -321,3 +321,9 @@ _Recordá que cada carta puede salir al derecho o al revés, y el significado ca
 
 [BAN_RANKING_VACIO]
 🏆 Todavía no hay bans registrados en el ranking.
+
+[BIENVENIDA_PUBLICA]
+Bienvenido @{USERNAME}, las reglas fueron entregadas, disfruta del Canal, cualquier duda estan los Mods.
+
+[BIENVENIDA_PUBLICA_SIN_NOMBRE]
+Bienvenido, las reglas fueron entregadas, disfruta del Canal, cualquier duda estan los Mods.
