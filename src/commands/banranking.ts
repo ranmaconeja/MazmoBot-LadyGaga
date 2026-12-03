@@ -5,6 +5,7 @@ import { BotService } from '../services/bot.service';
 import { MessagesService } from '../services/messages.service';
 import { BanStatsRepository } from '../database/ban-stats.repository';
 import { formatPejelagartos } from '../util/pejelagartos';
+import { ModeratorsService } from '../services/moderators.service';
 
 /**
  * Uso: !banranking (sin argumentos). Público y gratis.
@@ -19,6 +20,7 @@ export class BanRankingHandler implements CommandHandler {
         private readonly botService: BotService,
         private readonly messagesService: MessagesService,
         private readonly banStatsRepository: BanStatsRepository,
+        private readonly moderatorsService: ModeratorsService,
     ) {
     }
 
@@ -39,17 +41,24 @@ export class BanRankingHandler implements CommandHandler {
         // 03/12/2026: siempre el nick, nunca el ID. Si en la base no quedó
         // guardado el username (p. ej. falló la consulta al momento del ban),
         // se busca ahora en Mazmo y se guarda para la próxima.
-        await Promise.all(ranking.filter(stat => !stat.username).map(async stat => {
-            try {
-                const user = await this.botService.getUserData(Number(stat.modId));
-                if (user?.username) {
-                    stat.username = user.username;
-                    await this.banStatsRepository.updateUsername(stat.modId, user.username);
+        const missing = ranking.filter(stat => !stat.username);
+        if (missing.length) {
+            const users = await this.botService.getUsersByIds(missing.map(stat => stat.modId)).catch(() => new Map());
+            for (const stat of missing) {
+                const username = users.get(stat.modId)?.username;
+                if (username) {
+                    stat.username = username;
+                    await this.banStatsRepository.updateUsername(stat.modId, username).catch(() => undefined);
                 }
-            } catch (e) {
-                // si Mazmo no responde, queda sin nick en esta consulta
             }
-        }));
+        }
+
+        // si Mazmo no dio el nick, se usa el anotado en moderadores.txt
+        for (const stat of ranking) {
+            if (!stat.username) {
+                stat.username = this.moderatorsService.getNick(stat.modId) ?? null;
+            }
+        }
 
         const lines = ranking.map((stat, i) => {
             const position = this.MEDALS[i] ?? `${i + 1}.`;

@@ -23,10 +23,12 @@ export class StaffHandler implements CommandHandler {
         const moderatorIds = this.moderatorsService.getModeratorIds();
 
         // 03/12/2026: siempre el nick, nunca el ID numérico
-        const lines = await Promise.all(moderatorIds.map(async id => {
-            const user = await this.botService.getUserData(Number(id)).catch(() => null);
-            return user?.username ? `- @${user.username}` : '- (nick no disponible)';
-        }));
+        // una sola consulta para todos (GET /users?ids=...)
+        const users = await this.botService.getUsersByIds(moderatorIds).catch(() => new Map());
+        const lines = moderatorIds.map(id => {
+            const nick = users.get(String(id))?.username ?? this.moderatorsService.getNick(id);
+            return nick ? `- @${nick}` : '- (nick no disponible)';
+        });
 
         const text = this.messagesService.get('STAFF', {
             MODERATORS: lines.length ? lines.join('\n') : '(sin moderadores configurados)',

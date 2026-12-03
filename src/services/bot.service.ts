@@ -102,7 +102,61 @@ export class BotService {
      * Devuelve los datos de un usuario por su ID numérico.
      */
     async getUserData(userId: number): Promise<UserData> {
-        return this.fetchUser(userId);
+        // 03/12/2026: /users/{id} ya no acepta IDs numéricos en api.mazmo.net
+        // (solo usernames). Se usa GET /users?ids=..., que es lo que hace la web
+        // de Mazmo para resolver los autores del chat (confirmado con DevTools).
+        // /users?ids= puede traer menos campos que el perfil completo (lo usan
+        // !perfil, !lazo, !horoscopo...), así que con el username se pide el
+        // perfil completo; si eso falla, se devuelve lo básico.
+        const users = await this.getUsersByIds([userId]);
+        const basic = users.get(String(userId)) ?? null;
+        if (!basic?.username) {
+            return basic;
+        }
+        const full = await this.fetchUser(basic.username);
+        return full ?? basic;
+    }
+
+    /**
+     * Resuelve varios IDs en una sola consulta: GET /users?ids=1,2,3
+     * (endpoint confirmado el 03/12/2026 inspeccionando mazmo.net).
+     * Devuelve un Map ID → usuario; los que no vengan quedan afuera.
+     */
+    async getUsersByIds(userIds: Array<number | string>): Promise<Map<string, UserData>> {
+        const result = new Map<string, UserData>();
+        const ids = Array.from(new Set(userIds.map(id => String(id)).filter(id => /^\d+$/.test(id))));
+        if (!ids.length) {
+            return result;
+        }
+
+        const url = `${MAZMO_API_BASE}/users?ids=${encodeURIComponent(ids.join(','))}`;
+        const res = await this.httpService.get(url, { headers: this.authHeaders(), timeout: 8000 }).toPromise().catch(e => {
+            this.logger.error(`FALLÓ getUsersByIds(${ids.join(',')}): status ${e?.response?.status}, body: ${String(JSON.stringify(e?.response?.data)).slice(0, 300)}, mensaje: ${e?.message}`);
+            return null;
+        });
+
+        // la forma de la respuesta no está confirmada: se acepta un array, un
+        // objeto envuelto ({ data: [...] } / { users: [...] }) o un objeto por ID
+        const data: any = res?.data;
+        const containers = [data, data?.data, data?.users, data?.data?.users];
+        const candidates: any[] = [];
+        for (const container of containers) {
+            if (Array.isArray(container)) {
+                candidates.push(...container);
+            } else if (container && typeof container === 'object') {
+                candidates.push(container, ...Object.values(container));
+            }
+        }
+        for (const user of candidates) {
+            if (user && typeof user === 'object' && user.id !== undefined && (user.username || user.displayname) && ids.includes(String(user.id))) {
+                result.set(String(user.id), user as UserData);
+            }
+        }
+
+        if (result.size < ids.length) {
+            this.logger.warn(`getUsersByIds: pedidos ${ids.length}, resueltos ${result.size}. Respuesta (status ${res?.status}): ${String(JSON.stringify(data)).slice(0, 300)}`);
+        }
+        return result;
     }
 
     /**

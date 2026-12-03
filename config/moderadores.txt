@@ -1,8 +1,10 @@
 # Un ID de usuario de mazmo por línea. Podés usar # para comentarios.
+# Opcional: el nick al lado del ID, para que !staff y !banranking lo muestren
+# aunque Mazmo no responda la consulta de perfil.
 # Ejemplo:
-# 41001
+# 41001 @nickdelmod
 151150
 176384
 186183
 143775
-190880
+190880 @mrsdoubtfire
