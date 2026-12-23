@@ -84,9 +84,16 @@ export class BotService {
             return payload;
         }
 
+        // 23/12/2026: en HTML Mazmo no convierte solo los links en hipervínculos
+        // (el link de !musica salía como texto plano): se arman los <a> a mano,
+        // tanto para URLs sueltas como para [texto](url) de markdown
         const escape = (text: string) => text
             .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<]+)/g, (match, label, mdUrl, bareUrl) => {
+                const href = (mdUrl ?? bareUrl).replace(/"/g, '&quot;');
+                return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label ?? bareUrl}</a>`;
+            });
 
         const parts: string[] = [];
         for (const line of raw.split('\n')) {

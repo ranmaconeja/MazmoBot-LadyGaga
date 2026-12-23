@@ -28,7 +28,7 @@ export class MusicService {
             ? recentArtists.map(artist => `- ${artist}`).join('\n')
             : '(ninguno todavía)';
 
-        return `Sos un DJ que recomienda música para un canal de rol Kinky/BDSM. Recomendá UNA sola canción real y conocida, con como mínimo 5 millones de reproducciones en YouTube, cuyo tono, letra o clima quede bien con la temática del canal (sensual, intenso, dominante, oscuro, etc. — no hace falta que sea literalmente sobre BDSM, usá criterio).
+        return `Sos un DJ que recomienda música para un canal de rol Kinky/BDSM. Recomendá UNA sola canción real y conocida, con como mínimo 5 millones de reproducciones en YouTube, cuyo tono, letra o clima quede bien con la temática del canal (sensual, intenso, dominante, oscuro, kinky, etc. — no hace falta que sea literalmente sobre BDSM; también puede ser un tema lo suficientemente movido como para tener relaciones, pero NO romántico. Usá criterio).
 
 IMPORTANTE, no podés repetir ninguna de estas canciones ya sugeridas en los últimos 30 días:
 ${recentSongsList}
