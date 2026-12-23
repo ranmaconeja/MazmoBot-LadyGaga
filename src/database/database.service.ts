@@ -111,6 +111,14 @@ export class DatabaseService implements OnModuleInit {
             )`,
             // último ban procesado por usuario baneado, para no contar dos
             // veces cuando Mazmo reintenta el mismo webhook
+            // imágenes ya importadas al CDN de Mazmo (ver media.service.ts)
+            `CREATE TABLE IF NOT EXISTS media_cache (
+                url TEXT PRIMARY KEY,
+                cdnUrl TEXT NOT NULL,
+                width INTEGER NOT NULL,
+                height INTEGER NOT NULL,
+                createdAt TEXT NOT NULL
+            )`,
             `CREATE TABLE IF NOT EXISTS ban_events (
                 bannedUserId TEXT PRIMARY KEY,
                 processedAt TEXT NOT NULL

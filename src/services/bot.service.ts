@@ -1,6 +1,7 @@
 import { HttpService, Injectable, Logger } from '@nestjs/common';
 import { AxiosRequestConfig } from 'axios';
 import { AnyDict, RoomReplyMessage, SadesAsk, UserData, UserNotify } from '../types';
+import { MediaService } from './media.service';
 
 /**
  * URL base de la API de Mazmo.
@@ -20,7 +21,10 @@ const MAZMO_API_BASE = (process.env.MAZMO_API_BASE || 'https://api.mazmo.net').r
 export class BotService {
     private readonly logger = new Logger('OutgoingRequest');
 
-    constructor(private httpService: HttpService) {}
+    constructor(
+        private httpService: HttpService,
+        private readonly mediaService: MediaService,
+    ) {}
 
     /**
      * Headers de autenticación para las llamadas salientes a la API de Mazmo.
@@ -49,6 +53,9 @@ export class BotService {
      * @param string replyPayload Especificar en rawContent el mensaje a enviar a la sala, otras propiedades son opcionales y dependen del tipo de mensaje a enviar
      */
     private async sendMessageToChannel(replyKey: string, channelId: string, replyPayload: RoomReplyMessage) {
+        // 23/12/2026: si el texto trae imágenes en markdown ![alt](url), Mazmo
+        // ya no las muestra: se pasa el mensaje a HTML con <img> (ver media.service.ts)
+        replyPayload = await this.convertImagesToHtml(replyPayload);
         const postbackUrl = `${MAZMO_API_BASE}/chat/channels/${channelId}/messages`
         const config: AxiosRequestConfig = {
             method: 'POST',
@@ -63,6 +70,37 @@ export class BotService {
                 // acá mostramos el status y el body del error (sin loggear la key completa) para saber por qué
                 this.logger.error(`FALLÓ el envío al canal ${channelId}: status ${e?.response?.status}, body: ${JSON.stringify(e?.response?.data)}, mensaje: ${e?.message}`);
             })
+    }
+
+    /**
+     * Convierte un mensaje con imágenes markdown al formato que usa la web de
+     * Mazmo: contentType "html", cada línea de texto en <p> (con **negrita**)
+     * y cada imagen como <img> importada al CDN de Mazmo.
+     */
+    private async convertImagesToHtml(payload: RoomReplyMessage): Promise<RoomReplyMessage> {
+        const raw = payload?.rawContent;
+        const imageRegex = /!\[[^\]]*\]\(([^)\s]+)\)/g;
+        if (typeof raw !== 'string' || !imageRegex.test(raw)) {
+            return payload;
+        }
+
+        const escape = (text: string) => text
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+        const parts: string[] = [];
+        for (const line of raw.split('\n')) {
+            const match = line.match(/^\s*!\[[^\]]*\]\(([^)\s]+)\)\s*$/);
+            if (match) {
+                const image = await this.mediaService.prepare(match[1]);
+                parts.push(this.mediaService.toHtml(image));
+            } else if (line.trim()) {
+                parts.push(`<p>${escape(line)}</p>`);
+            }
+        }
+
+        const html = parts.join('');
+        return { ...payload, rawContent: html, content: html, contentType: 'html' };
     }
 
     /**

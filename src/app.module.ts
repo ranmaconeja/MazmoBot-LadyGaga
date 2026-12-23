@@ -68,6 +68,7 @@ import { DiaHandler } from './commands/dia';
 import { DatoHandler } from './commands/dato';
 import { BanRankingHandler } from './commands/banranking';
 import { BanStatsRepository } from './database/ban-stats.repository';
+import { MediaService } from './services/media.service';
 
 @Module({
     imports: [
@@ -101,6 +102,7 @@ import { BanStatsRepository } from './database/ban-stats.repository';
         TarotRepository,
         CooldownRepository,
         BanStatsRepository,
+        MediaService,
         PointsService,
         CooldownService,
 

@@ -1,7 +1,7 @@
 [AYUDA]
 📋 Comandos disponibles de {BOT_NAME}:
 !Reglas - Muestra las Reglas del Canal
-!Filosofia - Conoce la Filosofia de Femdom Argentina
+!Filosofia - Conoce la Filosofia de KinkyLand
 !Dia - Pregunta del Dia del Canal
 !Puntos - Cantidad de Puntos para Ejecutar Comandos
 !Enciclopedia - Informacion sobre Practicas BDSM
@@ -26,7 +26,7 @@ ATENCION: El bot no reconoce acentos (Cuidado con el autocorrector), y tampoco l
 !perfil @usuario - Muestra información general de un usuario
 !bienvenida - Vuelve a mostrar el mensaje de bienvenida
 !Reglas - Muestra las Reglas del Canal
-!Filosofia - Conoce la Filosofia de Femdom Argentina
+!Filosofia - Conoce la Filosofia de KinkyLand
 !Dia - Pregunta del Dia del Canal
 !Puntos - Cantidad de Puntos para Ejecutar Comandos
 !Enciclopedia - Informacion sobre Practicas BDSM
@@ -58,17 +58,16 @@ M!p <link de YouTube> - Encola una canción para el reproductor
 
 [FILOSOFIA]
 Filosofía del Canal
-En Femdom Argentina creemos que las relaciones BDSM nacen de la confianza y de un vínculo sano. Esto se construye de manera lenta, casual y natural.
+En KinkyLand creemos que las relaciones BDSM nacen de la confianza y de un vínculo sano. Esto se construye de manera lenta, casual y natural.
 Por eso, en este canal está permitido el offtopic: para que primero puedan conocer a la persona antes que al rol. Prohibimos las búsquedas y los mensajes privados porque saltean por completo ese proceso.
 Un mensaje privado debería surgir cuando dos personas se siguen mutuamente. Si la otra persona no te devolvió el Follow, probablemente tuvo sus motivos: la notificación le llegó. No insistan.
 Sean amables, respétense entre ustedes y disfruten del canal.
 
 [REGLAS]
 Reglas del Canal
-Sistema de 3 Advertencias
 1. Está prohibido realizar búsquedas de personas. Para ello recomendamos utilizar el sector "Contactos BDSM".
-1.B. Si la búsqueda proviene de un Dominante Masculino, será expulsado sin previo aviso.
-2. No está permitido solicitar mensajes privados ni pedir seguimientos mutuos.
+1.B. Los moderadores pueden determinar si una búsqueda corresponde a pedir información u organizar algo para un Alter / Evento, en cuyo caso no rompe la regla.
+2. No está permitido solicitar mensajes privados ni pedir seguimientos mutuos sin tener un vínculo previo con la persona.
 3. No está permitido el FINDOM, ni la venta de packs o cualquier otro tipo de contenido. Para ello recomendamos utilizar el sector "Relaciones con intercambio de dinero".
 4. Ningún usuario está obligado a rolear. Recomendamos que cualquier dinámica de rol sea previamente acordada entre las partes.
 Ejemplo: Una DOM tratando a otros usuarios de "basura" o un sumiso arrastrándose por todas las Doms sin que exista un acuerdo previo.
@@ -76,7 +75,7 @@ Ejemplo: Una DOM tratando a otros usuarios de "basura" o un sumiso arrastrándos
 6. Compórtense como personas. (Sabemos que no haría falta aclararlo, pero nunca falta el pejelagarto).
 7. Las imágenes NSFW están permitidas únicamente si tienen contexto dentro de la conversación. Publicarlas sin relación con el tema tratado será considerada una falta.
 Ejemplo: Se está hablando de spank y, de repente, aparece una "fotopija" salvaje sin ningún contexto.
-8. En caso de debates sobre prácticas BDSM, los "masculinos" siempre deben presentar su punto de vista desde la sumisión, dado que es un canal de FEMDOM.
+
 Las reglas no exigen nada extraordinario. No están sujetas a discusión y se basan en la filosofía del canal.
 
 [PERFIL]
@@ -92,13 +91,12 @@ Me conocen: {ME_CONOCEN} | Eventos: {EVENTOS}{ID_LINE}
 😕 No pude obtener tu perfil en este momento, intentá de nuevo más tarde.
 
 [BIENVENIDA]
-🎉 Bienvenid@s a este canal, nuestra filosofia del canal es conocer primero a la Persona y por ultimo el Rol, dado que las mejores experiencias BDSM, nacen de la confianza. Fomentamos el Offtopic en la Charla para que las personas puedan conocerse y las tematicas BDSM son debatidas desde el punto de vista FEMDOM.
+🎉 Bienvenid@s a este canal. Nuestra filosofía es conocer primero a la persona y por último el rol, dado que las mejores experiencias BDSM nacen de la confianza. Fomentamos el offtopic en la charla para que las personas puedan conocerse, y las temáticas BDSM son variadas, pero siempre respetando el consenso.
 
 Reglas del Canal
-Sistema de 3 Advertencias
 1. Está prohibido realizar búsquedas de personas. Para ello recomendamos utilizar el sector "Contactos BDSM".
-1.B. Si la búsqueda proviene de un Dominante Masculino, será expulsado sin previo aviso.
-2. No está permitido solicitar mensajes privados ni pedir seguimientos mutuos.
+1.B. Los moderadores pueden determinar si una búsqueda corresponde a pedir información u organizar algo para un Alter / Evento, en cuyo caso no rompe la regla.
+2. No está permitido solicitar mensajes privados ni pedir seguimientos mutuos sin tener un vínculo previo con la persona.
 3. No está permitido el FINDOM, ni la venta de packs o cualquier otro tipo de contenido. Para ello recomendamos utilizar el sector "Relaciones con intercambio de dinero".
 4. Ningún usuario está obligado a rolear. Recomendamos que cualquier dinámica de rol sea previamente acordada entre las partes.
 Ejemplo: Una DOM tratando a otros usuarios de "basura" o un sumiso arrastrándose por todas las Doms sin que exista un acuerdo previo.
@@ -106,10 +104,10 @@ Ejemplo: Una DOM tratando a otros usuarios de "basura" o un sumiso arrastrándos
 6. Compórtense como personas. (Sabemos que no haría falta aclararlo, pero nunca falta el pejelagarto).
 7. Las imágenes NSFW están permitidas únicamente si tienen contexto dentro de la conversación. Publicarlas sin relación con el tema tratado será considerada una falta.
 Ejemplo: Se está hablando de spank y, de repente, aparece una "fotopija" salvaje sin ningún contexto.
-8. En caso de debates sobre prácticas BDSM, los "masculinos" siempre deben presentar su punto de vista desde la sumisión, dado que es un canal de FEMDOM.
+
 Las reglas no exigen nada extraordinario. No están sujetas a discusión y se basan en la filosofía del canal.
 
-Recomendamos leer las !ayuda , !filosofia
+Recomendamos leer !ayuda y !filosofia.
 
 [SIN_PUNTOS]
 "{USERNAME}" no tiene los puntos suficientes para ejecutar este comando (tiene {POINTS}, necesita {COST})
