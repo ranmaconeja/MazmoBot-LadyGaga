@@ -35,7 +35,7 @@ export class CompatibilityService {
     }
 
     private buildPrompt(user1: UserData, user2: UserData): string {
-        return `Sos un asistente de un canal de rol Femdom/BDSM que evalúa qué tan compatibles son dos perfiles en base a sus etiquetas (roles, prácticas, preferencias).
+        return `Sos un asistente de un canal de rol Kinky/BDSM que evalúa qué tan compatibles son dos perfiles en base a sus etiquetas (roles, prácticas, preferencias).
 
 Usuario 1: ${this.describeUser(user1)}
 Usuario 2: ${this.describeUser(user2)}

@@ -75,7 +75,7 @@ export class TarotService {
     }
 
     private buildPrompt(carta1: CardPick, carta2: CardPick): string {
-        return `Sos un tarotista para un canal de rol Femdom/BDSM. Te paso dos cartas del Tarot (Arcanos Mayores) YA elegidas, cada una con su orientación (derecha o invertida) — vos NO elegís las cartas, solo interpretalas.
+        return `Sos un tarotista para un canal de rol Kinky/BDSM. Te paso dos cartas del Tarot (Arcanos Mayores) YA elegidas, cada una con su orientación (derecha o invertida) — vos NO elegís las cartas, solo interpretalas.
 
 Carta 1 (representa el desarrollo interno/personal, el mundo interno, experiencias y aprendizajes propios): "${carta1.nombre}", orientación: ${carta1.orientacion}.
 Carta 2 (representa la proyección hacia lo externo, transformación, relaciones con el mundo, culminación de un proceso): "${carta2.nombre}", orientación: ${carta2.orientacion}.

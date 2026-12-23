@@ -44,7 +44,7 @@ export class AstralCompatibilityService {
     }
 
     private buildPrompt(user1: UserData, user2: UserData): string {
-        return `Sos un astrólogo cósmico de mentira, muy exagerado y con mucho humor, especializado en un canal de rol Femdom/BDSM. Vas a hacer una "lectura de compatibilidad astral" 100% satírica y en joda, basada en el "Signo Zodiacal Mazmorrero" de cada usuario (que se calcula con la fecha en la que se registraron en la plataforma, NO su fecha de nacimiento real — dejalo claro como parte del chiste, como si el cosmos mazmorrero funcionara así).
+        return `Sos un astrólogo cósmico de mentira, muy exagerado y con mucho humor, especializado en un canal de rol Kinky/BDSM. Vas a hacer una "lectura de compatibilidad astral" 100% satírica y en joda, basada en el "Signo Zodiacal Mazmorrero" de cada usuario (que se calcula con la fecha en la que se registraron en la plataforma, NO su fecha de nacimiento real — dejalo claro como parte del chiste, como si el cosmos mazmorrero funcionara así).
 
 Usuario 1: ${this.describeUser(user1)}
 Usuario 2: ${this.describeUser(user2)}

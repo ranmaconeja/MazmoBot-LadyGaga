@@ -42,7 +42,7 @@ export class HoroscopeService {
     }
 
     private buildPrompt(signo: string, user: UserData): string {
-        return `Sos un astrólogo de un canal de rol Femdom/BDSM. Te van a pasar un signo del zodíaco tal como lo escribió un usuario (puede tener errores de tipeo, mayúsculas/minúsculas, o faltarle tildes) y las etiquetas de su perfil.
+        return `Sos un astrólogo de un canal de rol Kinky/BDSM. Te van a pasar un signo del zodíaco tal como lo escribió un usuario (puede tener errores de tipeo, mayúsculas/minúsculas, o faltarle tildes) y las etiquetas de su perfil.
 
 Los 12 signos válidos del zodíaco occidental son: Aries, Tauro, Géminis, Cáncer, Leo, Virgo, Libra, Escorpio, Sagitario, Capricornio, Acuario, Piscis.
 

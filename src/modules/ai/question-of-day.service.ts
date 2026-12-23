@@ -3,7 +3,7 @@ import { AiRaceService } from './ai-race.service';
 
 /**
  * Le pide a la IA (Gemini/Groq en carrera) una "pregunta del día" con
- * temática Femdom/BDSM sobre experiencias, para que la comunidad debata en
+ * temática Kinky/BDSM sobre experiencias, para que la comunidad debata en
  * el chat. Usado por !dia.
  */
 @Injectable()
@@ -26,7 +26,7 @@ export class QuestionOfDayService {
             ? previousQuestions.map(q => `- ${q}`).join('\n')
             : '(ninguna todavía, es la primera)';
 
-        return `Necesito que generes una pregunta del día para la comunidad de un canal de rol Femdom/BDSM, para que la debatan en el chat. Elegí entre estas categorías, variando bastante de una vez a otra (no te quedes siempre en la misma):
+        return `Necesito que generes una pregunta del día para la comunidad de un canal de rol Kinky/BDSM, para que la debatan en el chat. Elegí entre estas categorías, variando bastante de una vez a otra (no te quedes siempre en la misma):
 
 - Experiencias BDSM: primeras veces, anécdotas, aprendizajes, momentos que recuerden con cariño.
 - Temáticas o prácticas BDSM en general: opiniones, curiosidades, límites, roles, dinámicas.

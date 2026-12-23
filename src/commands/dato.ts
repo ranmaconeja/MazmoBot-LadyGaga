@@ -8,7 +8,7 @@ import { FactRepository } from '../database/fact.repository';
 
 /**
  * Uso: !dato (sin argumentos).
- * Le pide a la IA un dato curioso sobre el mundo Femdom/BDSM (histórico,
+ * Le pide a la IA un dato curioso sobre el mundo Kinky/BDSM (histórico,
  * cultural, cine/música, curiosidad práctica, etc. — ver fact.service.ts),
  * pasándole los últimos datos ya usados para que no repita siempre lo mismo.
  */

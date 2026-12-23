@@ -46,6 +46,20 @@ export class AutofrasesService implements OnModuleInit {
      * Devuelve la respuesta configurada para el primer disparador que coincida
      * con el mensaje recibido, o null si ninguno coincide.
      */
+    /**
+     * 23/12/2026: antes era un "contiene" puro, y "busco ama" saltaba con
+     * "busco amable" (y "busco amo" saltaría con "busco amor"). Ahora la clave
+     * tiene que aparecer como palabra completa; si termina en * vale como
+     * comienzo de palabra (ej: "busco esclav*" agarra esclavo/esclava/esclavos).
+     */
+    private matches(text: string, keyword: string): boolean {
+        const isPrefix = keyword.endsWith('*');
+        const base = (isPrefix ? keyword.slice(0, -1) : keyword).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const letters = 'a-z0-9áéíóúüñ';
+        const regex = new RegExp(`(^|[^${letters}])${base}${isPrefix ? '' : `(?![${letters}])`}`, 'i');
+        return regex.test(text);
+    }
+
     checkMessage(rawContent: string): string | null {
         if (!rawContent) {
             return null;
@@ -53,7 +67,7 @@ export class AutofrasesService implements OnModuleInit {
         const text = rawContent.toLowerCase();
 
         for (const trigger of this.triggers) {
-            if (trigger.keywords.some(keyword => text.includes(keyword))) {
+            if (trigger.keywords.some(keyword => this.matches(text, keyword))) {
                 return trigger.response;
             }
         }

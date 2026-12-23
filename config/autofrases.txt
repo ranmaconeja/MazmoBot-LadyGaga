@@ -2,8 +2,10 @@
 # Formato: palabra_o_frase_clave1|palabra_o_frase_clave2 = respuesta del bot
 # - No importan mayúsculas/minúsculas.
 # - Si el mensaje contiene CUALQUIERA de las palabras clave de una línea, se dispara esa respuesta.
+# - La clave tiene que estar como palabra completa ("busco amo" no salta con "busco amor").
+#   Si termina en * vale como comienzo de palabra ("busco esclav*" = esclavo, esclava, esclavos...).
 # - Se usa la primera línea que coincida (de arriba hacia abajo).
 # - Editá o agregá líneas sin tocar código, y sin reiniciar... salvo que reinicies el bot, ya que se carga una sola vez al arrancar.
 
-busco dom|busco ama|busco dueña = 🔎 Che, para publicar búsquedas revisá el tema fijado del canal con las reglas correspondientes.
-busco sub|busco esclav = 🔎 Che, para publicar búsquedas revisá el tema fijado del canal con las reglas correspondientes.
+busco dom|busco domme|busco dominant*|busco dominatrix|busco ama|busco amo|busco dueña|busco dueño|busco master|busco mistress = 🔎 Che, para publicar búsquedas revisá el tema fijado del canal con las reglas correspondientes.
+busco sub|busco sumis*|busco esclav* = 🔎 Che, para publicar búsquedas revisá el tema fijado del canal con las reglas correspondientes.

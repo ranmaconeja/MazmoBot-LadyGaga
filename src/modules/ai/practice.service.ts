@@ -31,7 +31,7 @@ export class PracticeService {
     }
 
     private buildPrompt(practica: string): string {
-        return `Sos un asistente educativo de un canal de rol Femdom/BDSM. Te van a pasar el nombre de una práctica, actividad o kink, y tenés que evaluar si es algo reconocido dentro del mundo BDSM (por ejemplo: bondage, spanking, petplay, primal, rope play, findom, degradación, sensory play, etc., aunque esté escrito en inglés, mal escrito, o sea poco común) o si es algo completamente ajeno al BDSM (un deporte, una comida, un objeto cotidiano, una actividad random, etc.).
+        return `Sos un asistente educativo de un canal de rol Kinky (BDSM). Te van a pasar el nombre de una práctica, actividad o kink, y tenés que evaluar si es algo reconocido dentro del mundo BDSM/kink (por ejemplo: bondage, spanking, petplay, primal, rope play, findom, degradación, sensory play, etc., aunque esté escrito en inglés, mal escrito, o sea poco común) o si es algo completamente ajeno al BDSM (un deporte, una comida, un objeto cotidiano, una actividad random, etc.). Sé flexible: el mundo kinky es amplio y puede incluir prácticas o estéticas que no son BDSM clásico, como femboy (del anime).
 
 Práctica consultada: "${practica}"
 

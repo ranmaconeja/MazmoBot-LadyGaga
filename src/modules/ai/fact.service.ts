@@ -3,7 +3,7 @@ import { AiRaceService } from './ai-race.service';
 
 /**
  * Le pide a la IA (Gemini/Groq en carrera) un dato curioso relacionado con el
- * mundo Femdom/BDSM: histórico, cultural, de cine/música/TV, o una curiosidad
+ * mundo Kinky/BDSM: histórico, cultural, de cine/música/TV, o una curiosidad
  * práctica. Usado por !dato.
  */
 @Injectable()
@@ -26,10 +26,10 @@ export class FactService {
             ? previousFacts.map(fact => `- ${fact}`).join('\n')
             : '(ninguno todavía, es el primero)';
 
-        return `Sos un divulgador cultural para un canal de rol Femdom/BDSM. Contame UN dato curioso, interesante y real relacionado con el mundo Femdom/BDSM. Elegí LIBREMENTE entre categorías bien distintas de una vez a otra, por ejemplo:
+        return `Sos un divulgador cultural para un canal de rol Kinky/BDSM. Contame UN dato curioso, interesante y real relacionado con el mundo Kinky/BDSM. Elegí LIBREMENTE entre categorías bien distintas de una vez a otra, por ejemplo:
 - Un dato histórico o el origen de algún término o práctica.
 - Una referencia en cine, series o TV (ej: una escena o personaje conocido con una dinámica de Dom/sumisión).
-- Una referencia en música (ej: una canción o artista conocido con temática Femdom/BDSM en su obra o imagen pública).
+- Una referencia en música (ej: una canción o artista conocido con temática Kinky/BDSM en su obra o imagen pública).
 - Una curiosidad práctica sobre alguna herramienta o técnica (ej: tipos de vela para wax play, materiales de bondage, etc.).
 - Una curiosidad cultural o de la comunidad BDSM en general.
 
