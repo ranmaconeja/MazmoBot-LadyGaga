@@ -28,9 +28,28 @@ export class MediaService {
     ) {
     }
 
-    /** URL del endpoint de import de Mazmo (configurable por si cambia). */
-    private importUrl(): string | null {
-        return process.env.MAZMO_MEDIA_IMPORT_URL || null;
+    // endpoint que funcionó la última vez (dura mientras la función siga "caliente")
+    private workingImportUrl: string | null = null;
+
+    /**
+     * Endpoints de import a probar. En DevTools la petición se llama "import"
+     * y devuelve una URL de /feed/media/, pero la dirección exacta no está
+     * confirmada: si MAZMO_MEDIA_IMPORT_URL está cargada se usa solo esa; si no,
+     * se prueban estas en orden y se loguea cuál anduvo.
+     */
+    private importUrls(): string[] {
+        if (process.env.MAZMO_MEDIA_IMPORT_URL) {
+            return [process.env.MAZMO_MEDIA_IMPORT_URL];
+        }
+        const base = (process.env.MAZMO_API_BASE || 'https://api.mazmo.net').replace(/\/+$/, '');
+        const candidates = [
+            `${base}/feed/media/import`,
+            `${base}/media/import`,
+            `${base}/chat/media/import`,
+            `${base}/feed/import`,
+            `${base}/import`,
+        ];
+        return this.workingImportUrl ? [this.workingImportUrl, ...candidates.filter(c => c !== this.workingImportUrl)] : candidates;
     }
 
     async prepare(originalUrl: string): Promise<ChatImage> {
@@ -82,30 +101,28 @@ export class MediaService {
     }
 
     private async importToMazmo(url: string): Promise<string | null> {
-        const endpoint = this.importUrl();
-        if (!endpoint) {
-            this.logger.warn('MAZMO_MEDIA_IMPORT_URL no configurada: se usa la imagen original sin importar');
-            return null;
-        }
-        try {
-            const res = await this.httpService.post(endpoint, { url }, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${process.env.MAZMO_ORG_TOKEN}`,
-                },
-                timeout: 15000,
-            }).toPromise();
-            const imported = res?.data?.url ?? res?.data?.data?.url;
-            if (!imported) {
-                this.logger.warn(`Import de ${url} sin url en la respuesta: ${String(JSON.stringify(res?.data)).slice(0, 300)}`);
-                return null;
+        for (const endpoint of this.importUrls()) {
+            try {
+                const res = await this.httpService.post(endpoint, { url }, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${process.env.MAZMO_ORG_TOKEN}`,
+                    },
+                    timeout: 15000,
+                }).toPromise();
+                const imported = res?.data?.url ?? res?.data?.data?.url;
+                if (imported && /mazmocdn\.com/.test(String(imported))) {
+                    this.workingImportUrl = endpoint;
+                    this.logger.log(`Imagen importada a Mazmo con ${endpoint}: ${url} → ${imported}`);
+                    return imported;
+                }
+                this.logger.warn(`Import con ${endpoint} sin url de Mazmo en la respuesta: ${String(JSON.stringify(res?.data)).slice(0, 200)}`);
+            } catch (e) {
+                this.logger.warn(`Import con ${endpoint} falló: status ${e?.response?.status}, body: ${String(JSON.stringify(e?.response?.data)).slice(0, 200)}`);
             }
-            this.logger.log(`Imagen importada a Mazmo: ${url} → ${imported}`);
-            return imported;
-        } catch (e) {
-            this.logger.error(`FALLÓ el import de ${url}: status ${e?.response?.status}, body: ${String(JSON.stringify(e?.response?.data)).slice(0, 300)}, mensaje: ${e?.message}`);
-            return null;
         }
+        this.logger.error(`No se pudo importar ${url} con ningún endpoint: se manda la imagen original (Mazmo probablemente no la muestre)`);
+        return null;
     }
 
     private async getCached(url: string): Promise<ChatImage | null> {
