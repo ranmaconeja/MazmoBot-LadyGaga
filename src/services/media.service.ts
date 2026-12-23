@@ -32,22 +32,18 @@ export class MediaService {
     private workingImportUrl: string | null = null;
 
     /**
-     * Endpoints de import a probar. En DevTools la petición se llama "import"
-     * y devuelve una URL de /feed/media/, pero la dirección exacta no está
-     * confirmada: si MAZMO_MEDIA_IMPORT_URL está cargada se usa solo esa; si no,
-     * se prueban estas en orden y se loguea cuál anduvo.
+     * Endpoint de import: POST /feed/upload/import (confirmado). Se puede
+     * pisar con MAZMO_MEDIA_IMPORT_URL si Mazmo lo cambia.
      */
     private importUrls(): string[] {
         if (process.env.MAZMO_MEDIA_IMPORT_URL) {
             return [process.env.MAZMO_MEDIA_IMPORT_URL];
         }
         const base = (process.env.MAZMO_API_BASE || 'https://api.mazmo.net').replace(/\/+$/, '');
+        // confirmado el 23/12/2026 con DevTools: POST https://api.mazmo.net/feed/upload/import
+        // body { url } → { url: "https://prod.mazmocdn.com/feed/media/<id>.gif" }
         const candidates = [
-            `${base}/feed/media/import`,
-            `${base}/media/import`,
-            `${base}/chat/media/import`,
-            `${base}/feed/import`,
-            `${base}/import`,
+            `${base}/feed/upload/import`,
         ];
         return this.workingImportUrl ? [this.workingImportUrl, ...candidates.filter(c => c !== this.workingImportUrl)] : candidates;
     }
